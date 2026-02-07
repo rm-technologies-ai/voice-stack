@@ -1,0 +1,10 @@
+CORTEX
+BRPS
+SoT
+DAG
+WhisperX
+Pyannote
+Ollama
+WSL2
+VRAM
+CUDA
