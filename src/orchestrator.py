@@ -253,7 +253,8 @@ class Orchestrator:
             import torch
             s.cuda_available = torch.cuda.is_available()
             if s.cuda_available:
-                total = torch.cuda.get_device_properties(0).total_mem / (1024**2)
+                props = torch.cuda.get_device_properties(0)
+                total = (getattr(props, "total_memory", None) or getattr(props, "total_mem", 0)) / (1024**2)
                 reserved = torch.cuda.memory_reserved(0) / (1024**2)
                 s.vram_total_mb = round(total)
                 s.vram_free_mb = round(total - reserved)

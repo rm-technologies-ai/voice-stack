@@ -1,11 +1,13 @@
 # VOICE-STACK — CORTEX Voice Intelligence Layer
 
 ## Project Purpose
-Local-first voice intelligence stack for Windows 11 Pro + WSL2 Ubuntu on GTX 1080 (8GB VRAM).
+Local-first voice intelligence stack for Windows 11 Pro + WSL2 Ubuntu on RTX 4060 Laptop (8GB VRAM).
 Three capabilities: hands-free voice conversation, system-wide dictation, and meeting transcription.
 
 ## Hardware Constraints
-- GPU: NVIDIA GTX 1080 (8GB VRAM) — CUDA required
+- GPU: NVIDIA RTX 4060 Laptop (8GB VRAM, Ada Lovelace) — CUDA 13.0
+- CPU: Intel i7-13650HX (20 threads)
+- RAM: 32GB DDR5
 - OS: Windows 11 Pro host, WSL2 Ubuntu dev environment
 - Concurrent budget: STT + TTS must share 8GB VRAM ceiling
 

@@ -53,6 +53,7 @@ class TestVRAMMonitorMocked:
         mock_torch.cuda.memory_reserved.return_value = reserved_mb * (1024**2)
 
         props = MagicMock()
+        props.total_memory = total_mb * (1024**2)
         props.total_mem = total_mb * (1024**2)
         mock_torch.cuda.get_device_properties.return_value = props
 

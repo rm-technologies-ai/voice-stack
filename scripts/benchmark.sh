@@ -21,7 +21,7 @@ try:
     import torch
     if torch.cuda.is_available():
         props = torch.cuda.get_device_properties(0)
-        total = props.total_mem / 1024**3
+        total = (getattr(props, 'total_memory', None) or getattr(props, 'total_mem', 0)) / 1024**3
         print(f'GPU: {torch.cuda.get_device_name(0)}')
         print(f'Total VRAM: {total:.1f}GB')
         print(f'Allocated: {torch.cuda.memory_allocated(0) / 1024**2:.0f}MB')

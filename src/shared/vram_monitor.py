@@ -11,6 +11,11 @@ from dataclasses import dataclass, field
 from src.shared.model_manager import MODEL_VRAM
 
 
+def _gpu_total_mem(props) -> int:
+    """Compat: torch >=2.8 renamed total_mem to total_memory."""
+    return getattr(props, "total_memory", None) or getattr(props, "total_mem", 0)
+
+
 @dataclass
 class Snapshot:
     """A point-in-time VRAM measurement."""
@@ -46,7 +51,7 @@ class VRAMMonitor:
             return {"allocated_mb": 0, "reserved_mb": 0, "free_mb": 0, "total_mb": 0}
 
         torch = self._torch
-        total = torch.cuda.get_device_properties(0).total_mem / (1024**2)
+        total = _gpu_total_mem(torch.cuda.get_device_properties(0)) / (1024**2)
         allocated = torch.cuda.memory_allocated(0) / (1024**2)
         reserved = torch.cuda.memory_reserved(0) / (1024**2)
 

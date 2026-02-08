@@ -42,7 +42,8 @@ def check_vram() -> dict:
         if not torch.cuda.is_available():
             return {"allocated_mb": 0, "reserved_mb": 0, "free_mb": 0, "total_mb": 0}
 
-        total = torch.cuda.get_device_properties(0).total_mem / (1024**2)
+        props = torch.cuda.get_device_properties(0)
+        total = (getattr(props, "total_memory", None) or getattr(props, "total_mem", 0)) / (1024**2)
         allocated = torch.cuda.memory_allocated(0) / (1024**2)
         reserved = torch.cuda.memory_reserved(0) / (1024**2)
         return {

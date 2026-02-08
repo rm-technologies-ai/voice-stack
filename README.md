@@ -1,6 +1,6 @@
 # CORTEX Voice Stack
 
-Local-first voice intelligence for Windows 11 + WSL2 on GTX 1080 (8GB VRAM).
+Local-first voice intelligence for Windows 11 + WSL2 on RTX 4060 Laptop (8GB VRAM).
 Three layers: **conversation**, **dictation**, and **meeting transcription** — all running on your hardware, zero cloud dependency.
 
 ```
@@ -360,7 +360,7 @@ The trained model is saved to `~/.cache/voice-stack/models/wake-words/hey_cortex
 
 ## VRAM Budget
 
-The stack is designed for 8GB VRAM (GTX 1080). Peak usage by mode:
+The stack is designed for 8GB VRAM (RTX 4060 Laptop). Peak usage by mode:
 
 | Mode | Components | VRAM |
 |---|---|---|
